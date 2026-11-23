@@ -9,18 +9,22 @@ A well-crafted "About Me" page on a professional website can help you make a gre
 ### 1. Professional Overview
    - Introduction: Briefly introduce who you are and your current professional role.
    - Elevator Pitch: A concise summary of what you do, highlighting your expertise and key value proposition.
+   Christabel is a first-year master’s student in Data Science and Analytics at Georgetown University. She is a Senior Clinical Research Assistant at Children’s Hospital Los Angeles and a clinic intern at the Meltzer Center, a community psychology clinic at George Washington University. At the Meltzer Center, she manages client intake, assists with psychological assessments and researches how therapy outcomes are measured. Her focus is on using data to measure changes in cognition and behavior more precisely, so clinicians can make better decisions.
 
 ### 2. Skills and Expertise
    - Focus on your core competencies relevant to your profession.
    - Highlight any unique skills that set you apart (e.g., specific software tools, methodologies, or technical skills like computational materials science, DFT, or data analysis).
+   Christabel’s experience covers statistical analysis, clinical research operations and psychological measurement. She works in R, Python and MATLAB. She has modeled longitudinal and behavioral data, including count outcomes using negative binomial regression, and visualized results in ggplot2. On the research operations side, she is experienced with REDCap and Medidata Rave, holds a Good Clinical Practice (GCP) certification and is familiar with FDA regulatory frameworks. What sets her apart is fluency in both data and clinical care. She can build a model and also understand the patients and clinicians behind the numbers.
 
 ### 3. Professional Journey
    - Share key career milestones or the path that led you to your current role.
    - If relevant, mention any notable projects or achievements that demonstrate your capabilities.
+   Christabel’s path to data science began at the University of Minnesota. There, she quantified tremor data in MATLAB to help identify the best deep brain stimulation settings for people with Parkinson’s disease. She then spent four years managing a group home for adults with neurological disorders, which showed her how much patient care depends on good information and drew her toward clinical research. She went on to coordinate a Phase I/II cardiovascular device trial at 4C Medical Technologies. Now, at Children’s Hospital Los Angeles, she leads a manuscript on how mood and injury severity shape recovery from concussion in adolescents.
 
 ### 4. Personal Values and Work Philosophy
    - Describe your approach to work (e.g., problem-solving, attention to detail, innovation).
    - You can also share professional values that guide your work (e.g., collaboration, continuous learning).
+   Christabel is an avid problem-solver and highly competent individual contributor. She is deeply driven by continuous learning and the notion that <i> "You can't learn to swim by watching the water" </i>. In previous roles she has honed a keen eye for detail and enjoys applying that to her work and day-to-day life. 
 
 ### 5. Educational Background
    - Include your education (relevant degrees, certifications, or special training).
@@ -32,6 +36,7 @@ A well-crafted "About Me" page on a professional website can help you make a gre
 
 ### 7. Personal Touch
    - A brief mention of your interests or hobbies can humanize you and help people relate (e.g., travel, technology, or even something like automotive repair if that’s a notable interest).
+   Christabel grew up in Lagos, Nigeria. Outside of work, she enjoys reading and discussing african literature, watching Marvel shows and movies and working out. She is currently preparing for a Hyrox race in early 2027.
 
 ### 8. Call to Action
    - Invite visitors to connect with you by providing links to your LinkedIn, GitHub, or other relevant profiles.
@@ -45,8 +50,6 @@ A well-crafted "About Me" page on a professional website can help you make a gre
    - Keep the tone authentic and approachable.
    - Avoid jargon unless it's crucial for your industry, but still ensure that non-experts can follow along.
    - Balance professional and personal elements to showcase both your skills and personality.
-
-Would you like to expand on any of these sections based on your specific professional focus?
 
 
 # Example

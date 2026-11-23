@@ -1,0 +1,279 @@
+{
+  "seeds": {
+    "simulation_pool": 20261120,
+    "sensitivity": 20261122
+  },
+  "n_draws_s1": 2000,
+  "n_reps_s2": 20,
+  "cutoffs_used": {
+    "even_odd": 0.5606532665167114,
+    "mahalanobis": 147.32046688876147,
+    "longstring_passer_p95": 12.0
+  },
+  "s1_rq3_random_benchmark": {
+    "LPFS total": {
+      "alpha": {
+        "observed_change": -0.0006293890693135351,
+        "random_change_median": -0.00369101201206401,
+        "random_change_95": [
+          -0.011503965755416337,
+          0.004228971242330339
+        ],
+        "observed_over_random": 0.17051937714003304
+      },
+      "omega": {
+        "observed_change": -0.00010284469693666587,
+        "random_change_median": -0.002705150617038743,
+        "random_change_95": [
+          -0.010848024581584745,
+          0.005373653695728234
+        ],
+        "observed_over_random": 0.03801810379388311
+      },
+      "g": {
+        "observed_change": -0.01231735575365589,
+        "random_change_median": 0.3349204211634024,
+        "random_change_95": [
+          0.2821619754904362,
+          0.3886475397753228
+        ],
+        "observed_over_random": -0.03677696245236251
+      }
+    },
+    "Negative Affectivity": {
+      "alpha": {
+        "observed_change": 0.0010058200872709033,
+        "random_change_median": -0.04110753007169127,
+        "random_change_95": [
+          -0.05517911667031628,
+          -0.0265210245582345
+        ],
+        "observed_over_random": -0.024468025335425397
+      },
+      "omega": {
+        "observed_change": 0.0017586127173936372,
+        "random_change_median": -0.04052766663928614,
+        "random_change_95": [
+          -0.054629416415284154,
+          -0.025606558219163262
+        ],
+        "observed_over_random": -0.04339289337938094
+      },
+      "g": {
+        "observed_change": 0.004850751243248075,
+        "random_change_median": 0.16885639359294102,
+        "random_change_95": [
+          0.11225236066426329,
+          0.22957135122244374
+        ],
+        "observed_over_random": 0.028727080686927916
+      }
+    },
+    "Detachment": {
+      "alpha": {
+        "observed_change": -0.00862365552199651,
+        "random_change_median": 0.02301326642307716,
+        "random_change_95": [
+          -0.004339966428621838,
+          0.04937870346770455
+        ],
+        "observed_over_random": -0.37472540244651714
+      },
+      "omega": {
+        "observed_change": -0.005221481773157066,
+        "random_change_median": 0.020559727549171902,
+        "random_change_95": [
+          -0.006612592944107609,
+          0.04704945765724238
+        ],
+        "observed_over_random": -0.2539664866992547
+      },
+      "g": {
+        "observed_change": 0.030054761341148123,
+        "random_change_median": 0.1975768749059506,
+        "random_change_95": [
+          0.1402525292152266,
+          0.25284257430881546
+        ],
+        "observed_over_random": 0.15211679684403662
+      }
+    },
+    "Antagonism": {
+      "alpha": {
+        "observed_change": -0.009006174311673942,
+        "random_change_median": 0.061285626089761736,
+        "random_change_95": [
+          0.02606082231564437,
+          0.09336807049358557
+        ],
+        "observed_over_random": -0.14695410467836434
+      },
+      "omega": {
+        "observed_change": -0.010175964967885975,
+        "random_change_median": 0.05612095147494889,
+        "random_change_95": [
+          0.022153884627132685,
+          0.08650648295103609
+        ],
+        "observed_over_random": -0.1813220321545741
+      },
+      "g": {
+        "observed_change": -0.022957889903945983,
+        "random_change_median": 0.36856673784863325,
+        "random_change_95": [
+          0.30782612960301864,
+          0.43399646341746856
+        ],
+        "observed_over_random": -0.06228964132236633
+      }
+    },
+    "Disinhibition": {
+      "alpha": {
+        "observed_change": -0.004696501676011322,
+        "random_change_median": -0.012339915795087364,
+        "random_change_95": [
+          -0.033553183247625476,
+          0.010655322658728645
+        ],
+        "observed_over_random": 0.38059430501795183
+      },
+      "omega": {
+        "observed_change": -0.004485905295187331,
+        "random_change_median": -0.011728022159497808,
+        "random_change_95": [
+          -0.032839425311956945,
+          0.011290334171526676
+        ],
+        "observed_over_random": 0.3824946128324349
+      },
+      "g": {
+        "observed_change": -0.008316246941819316,
+        "random_change_median": 0.25642773578252553,
+        "random_change_95": [
+          0.1924729793677574,
+          0.32005887522780135
+        ],
+        "observed_over_random": -0.032431152255980075
+      }
+    },
+    "Anankastia": {
+      "alpha": {
+        "observed_change": 0.0006759404030034499,
+        "random_change_median": -0.049618101913860846,
+        "random_change_95": [
+          -0.06693005820976777,
+          -0.03215615975728041
+        ],
+        "observed_over_random": -0.013622858935170706
+      },
+      "omega": {
+        "observed_change": -0.00019354052805220512,
+        "random_change_median": -0.049561907709605,
+        "random_change_95": [
+          -0.06683907100344999,
+          -0.03222790234493698
+        ],
+        "observed_over_random": 0.0039050257949351966
+      },
+      "g": {
+        "observed_change": 0.06557384486169557,
+        "random_change_median": 0.09034866383733192,
+        "random_change_95": [
+          0.034012107020141236,
+          0.14430935022499142
+        ],
+        "observed_over_random": 0.7257865482079278
+      }
+    },
+    "Psychoticism": {
+      "alpha": {
+        "observed_change": -0.012036258121799648,
+        "random_change_median": -0.011220750342362085,
+        "random_change_95": [
+          -0.03284586672204548,
+          0.011351422835943745
+        ],
+        "observed_over_random": 1.0726785423929048
+      },
+      "omega": {
+        "observed_change": -0.014332399001709573,
+        "random_change_median": -0.014965950083024704,
+        "random_change_95": [
+          -0.03574617768704743,
+          0.007091549022099725
+        ],
+        "observed_over_random": 0.9576671659466682
+      },
+      "g": {
+        "observed_change": 0.010216888719609463,
+        "random_change_median": 0.22625150322055615,
+        "random_change_95": [
+          0.1691524825721776,
+          0.2804716805691455
+        ],
+        "observed_over_random": 0.04515721917502471
+      }
+    }
+  },
+  "passer_p95_mahalanobis": 110.249867455232,
+  "s2_partial_random": {
+    "0%": {
+      "n": 6780,
+      "mahalanobis_flag_frozen": 0.008849557522123894,
+      "mahalanobis_flag_passer_p95": 0.05014749262536873,
+      "mahalanobis_median": 52.37731575104876,
+      "even_odd_flag_frozen": 0.4124629080118694,
+      "even_odd_median": 0.612629093254371,
+      "even_odd_undefined": 40
+    },
+    "25%": {
+      "n": 6780,
+      "mahalanobis_flag_frozen": 0.1738938053097345,
+      "mahalanobis_flag_passer_p95": 0.5367256637168142,
+      "mahalanobis_median": 113.31255521531136,
+      "even_odd_flag_frozen": 0.7846607669616519,
+      "even_odd_median": 0.3114509380191668,
+      "even_odd_undefined": 0
+    },
+    "50%": {
+      "n": 6780,
+      "mahalanobis_flag_frozen": 0.6072271386430679,
+      "mahalanobis_flag_passer_p95": 0.9243362831858407,
+      "mahalanobis_median": 157.74714418924526,
+      "even_odd_flag_frozen": 0.9019174041297935,
+      "even_odd_median": 0.13615168904625866,
+      "even_odd_undefined": 0
+    },
+    "75%": {
+      "n": 6780,
+      "mahalanobis_flag_frozen": 0.8740412979351032,
+      "mahalanobis_flag_passer_p95": 0.9907079646017699,
+      "mahalanobis_median": 187.4828767410458,
+      "even_odd_flag_frozen": 0.9339233038348083,
+      "even_odd_median": 0.024640362546572904,
+      "even_odd_undefined": 0
+    },
+    "100%": {
+      "n": 6780,
+      "mahalanobis_flag_frozen": 0.9539823008849557,
+      "mahalanobis_flag_passer_p95": 0.9989675516224189,
+      "mahalanobis_median": 203.47816372005718,
+      "even_odd_flag_frozen": 0.9411504424778762,
+      "even_odd_median": 0.0,
+      "even_odd_undefined": 0
+    }
+  },
+  "failers_flag_passer_p95": {
+    "k": 3,
+    "n": 39,
+    "ci": [
+      0.02650739530377974,
+      0.20321071167954996
+    ]
+  },
+  "s3_reference": {
+    "passer_median_in_sample": 45.21636626280777,
+    "passer_median_loo": 52.37731575104877,
+    "failer_median": 57.96996861582509
+  }
+}

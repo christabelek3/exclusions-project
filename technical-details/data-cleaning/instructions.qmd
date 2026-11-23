@@ -27,6 +27,7 @@ By the end of this phase, your cleaned data should be well-documented and ready 
 
 The following is a list of some of the things you should address on this page. This list is not exhaustive, and you should use your judgment to decide what is most relevant to your project.
 
+
 The **Data Cleaning** page of your portfolio is where you document the process of transforming your raw data into a usable format. Data cleaning is essential for ensuring the quality of your analysis, and this page should serve as a clear and reproducible guide for anyone reviewing your work. It also provides transparency, allowing others to trace the steps you took to prepare your data.
 
 The following is a guide to help you get started with possible thing to address on this page .
