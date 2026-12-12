@@ -1,0 +1,41 @@
+---
+title: "About me"
+---
+
+:::: {.columns}
+
+::: {.column width="60%"}
+Christabel is a first-year master’s student in Data Science and Analytics at Georgetown University. She is a Senior Clinical Research Assistant at Children’s Hospital Los Angeles and a clinic intern at the Meltzer Center, a community psychology clinic at George Washington University. At the Meltzer Center, she manages client intake, assists with psychological assessments and researches how therapy outcomes are measured. Her focus is on using data to measure changes in cognition and behavior more precisely, so clinicians can make better decisions.
+:::
+
+::: {.column width="5%"}
+<!-- gap -->
+:::
+
+::: {.column width="35%"}
+![](assets/headshot.jpeg){fig-alt="Headshot of Christabel Ekeocha"}
+:::
+
+::::
+
+## Skills and expertise
+
+Christabel’s experience covers statistical analysis, clinical research operations and psychological measurement. She works in R, Python and MATLAB. She has modeled longitudinal and behavioral data, including count outcomes using negative binomial regression, and visualized results in ggplot2. On the research operations side, she is experienced with REDCap and Medidata Rave, holds a Good Clinical Practice (GCP) certification and is familiar with FDA regulatory frameworks. What sets her apart is fluency in both data and clinical care. She can build a model and also understand the patients and clinicians behind the numbers.
+
+## Professional journey
+
+Christabel’s path to data science began at the University of Minnesota. There, she quantified tremor data in MATLAB to help identify the best deep brain stimulation settings for people with Parkinson’s disease. She then spent four years managing a group home for adults with neurological disorders, which showed her how much patient care depends on good information and drew her toward clinical research. She went on to coordinate a Phase I/II cardiovascular device trial at 4C Medical Technologies. Now, at Children’s Hospital Los Angeles, she leads a manuscript on how mood and injury severity shape recovery from concussion in adolescents.
+
+## Work philosophy
+
+Christabel is an avid problem-solver and highly competent individual contributor. She is deeply driven by continuous learning and the notion that <i> "You can't learn to swim by watching the water" </i>. In previous roles she has honed a keen eye for detail and enjoys applying that to her work and day-to-day life.
+
+<!-- TODO (Christabel): Education (degrees, certifications) -->
+
+<!-- TODO (Christabel): Achievements and recognition (e.g., APS 2027 poster, publications) -->
+
+## Outside of work
+
+Christabel grew up in Lagos, Nigeria. Outside of work, she enjoys reading and discussing african literature, watching Marvel shows and movies and working out. She is currently preparing for a Hyrox race in early 2027.
+
+<!-- TODO (Christabel): Contact links (LinkedIn, GitHub) -->

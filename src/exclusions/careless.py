@@ -34,7 +34,7 @@ def simulate_random(n, seed):
 
     Uniform random answering is the model behind the CRS cut-off
     [@marjanovic2014crs]. TODO: no source cited yet for setting index
-    cut-offs from simulated random responders; find one before the poster."""
+    cut-offs from simulated random responders; find before poster."""
     rng = np.random.default_rng(seed)
     lpfs = rng.integers(1, 5, size=(n, len(LPFS_ITEMS)))  # 1-4
     pid = rng.integers(0, 4, size=(n, len(PID_ITEMS)))    # 0-3

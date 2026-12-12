@@ -1,8 +1,7 @@
 # APS 2027 analysis plan (frozen)
 
 Frozen: 2026-11-20, before any failer substantive scores or failer CRS-total
-distributions were examined. Decisions made by Christabel Ekeocha (faculty
-coauthor delegated the decisions). Changes after this date are listed under
+distributions were examined. Changes after this date are listed under
 "Deviations" at the end, with reasons.
 
 Already observed before freezing (disclosed, exploratory): the age difference
