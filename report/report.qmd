@@ -1,64 +1,103 @@
-# Final Report
+---
+title: "Who Gets Screened Out?"
+subtitle: "What happens when you look at the people who failed the attention check"
+toc: true
+---
 
+## The short version
 
-This report is designed for a **non-technical audience** (e.g., the general public, executives, marketing teams, or clients), focusing on **high-level insights**, **actionable results**, and **visualizations** to convey the impact without requiring technical knowledge. The goal is to highlight how a model affects business strategy or revenue without diving into complex methods.
+Online surveys often include a few "trick" questions to catch people who aren't paying attention, such as *"For this item, please choose 'often true'."* People who miss too many of these questions are usually deleted before anyone looks at their answers, on the assumption that they were just clicking at random.
 
-## Guidelines for Creating a Good Narrative
+I looked at their answers anyway. In a published study of personality problems in younger and older adults, the people who failed the attention check answered the actual personality questions **almost exactly like the people who passed**, and nothing like someone clicking at random. Keeping them in the data barely changed the results. Older adults were also more likely to be screened out than younger adults. That age difference is an early, exploratory finding, but it suggests that who gets deleted deserves a closer look.
 
-- **Clear Purpose**: Define the core message or objective early on.
-- **Know Your Audience**: Adjust language, tone, and detail based on the audience’s understanding.
-- **Strong Opening**: Start with a hook that sets context and stakes.
-- **Logical Flow**: Structure with a clear beginning, middle, and end.
-- **Key Insights**: Highlight the most important points; avoid unnecessary details or jargon.
-- **Data Support**: Use data to enhance the narrative without overwhelming.
-- **Visuals**: Incorporate charts to simplify ideas and engage the audience.
-- **Actionable Takeaways**: Conclude with recommendations or next steps.
-- **Authenticity**: Use storytelling to make the content engaging and relatable.
-- **Revise**: Edit for clarity and impact, removing unnecessary content.
-  
-## Report Content
+## Why this matters
 
-These are just examples, you can use any structure that is suitable for your project.
+Psychologists use short questionnaires to measure personality problems, such as difficulty managing emotions or relationships. To decide whether a score is "high", they compare it with **norms**: the scores of a large reference group of ordinary adults. Recent work by Facon and colleagues built age- and gender-specific norms for two of these questionnaires, so that older and younger adults can be compared fairly [@facon2026thresholds].
 
-### Case-1: Academic-Oriented Projects
+Norms are only built from the people who are left after the data are cleaned. If one group is removed more often than another, and the removed people weren't really answering at random, then the norms quietly describe a slightly different population from the one the test is used on. Throwing away good data also wastes participants' time and makes samples smaller than they need to be.
 
-- **Introduction**: Provide an accessible overview and explain the motivation and importance of the research.
-   *Example*: "This study explores how climate change affects local ecosystems, vital for wildlife conservation."
-- **Objective**: Clearly define the research goal and relate it to real-world challenges.
-   *Example*: "We aim to analyze the effects of air pollution on public health in urban areas."
-- **Key Findings**: Present insights without technical terms, focusing on the impact.
-   *Example*: "Air pollution increases the risk of respiratory diseases by 20%."
-- **Methodology Overview**: Briefly explain relevant methods.
-   *Example*: "We analyzed air quality data from 50 cities and surveyed 10,000 residents."
-- **Visualizations**: Use simple graphs and infographics to convey findings.
-   *Example*: A map showing pollution levels and a bar chart of health risks.
-- **Societal Implications**: Highlight the broader impact.
-   *Example*: "This study highlights the need for better air quality policies."
-- **Call to Action**: Offer recommendations based on findings.
-   *Example*: "We recommend city planners invest in green spaces."
-- **Conclusion**: Recap the main findings and societal impact.
-   *Example*: "Understanding pollution's health impacts will help create healthier cities."
+Most of the time, nobody can check this, because the deleted respondents are gone. This dataset is unusual: the research team behind it shared the full file on the Open Science Framework, **including the people who failed the attention check** [@facon2025ageneutral]. That openness is what made this project possible.
 
-### Case-2: Business-Oriented Projects
+## What I set out to find
 
-- **Executive Summary**: Summarize key findings and their relevance to business goals.
-   *Example*: "This report predicts customer churn and offers strategies to reduce churn by 15%."
-- **Objective**: Define the problem or question addressed.
-   *Example*: "This project aims to identify the drivers of customer churn."
-- **Key Insights**: Present the most important, actionable insights.
-   *Example*: "Customers who interact with support twice within 30 days are 25% less likely to churn."
-- **Visualizations**: Use clear graphs to convey key insights.
-   *Example*: A bar chart showing churn likelihood based on engagement.
-- **Business Implications**: Explain how findings impact business outcomes and offer specific recommendations.
-   *Example*: "Focus retention efforts on low-engagement customers."
-- **Recommendations**: Provide clear, actionable steps with projections.
-   *Example*: "Implement an automated retention campaign, reducing churn by 10%."
-- **Conclusion**: Summarize findings and suggest next steps.
-   *Example*: "Addressing churn drivers can reduce loss and improve profitability."
-- **Appendix** (Optional): Additional charts or explanations for further insights.
+I asked three main questions:
 
-## Final Tips
+1. **Who fails?** Are older adults screened out more often than younger adults?
+2. **How do the people who fail actually answer?** Do their answers to the personality questions look like the people who passed, or like random clicking?
+3. **Does removing them change the conclusions?** If they had been kept, would the differences between younger and older adults look different?
 
-- **Simplicity**: Avoid jargon; focus on business-relevant insights.
-- **Visual Focus**: Prioritize charts and graphs over dense text.
-- **Emphasize Impact**: Always link data insights to business outcomes.
+## How I did it
+
+- **The data.** 398 Dutch-speaking adults from the community: 223 younger adults (18–64) and 175 older adults (65–91). Everyone completed two personality questionnaires with 48 questions in total, plus a five-question attention check called the Conscientious Responders Scale [@marjanovic2014crs]. People who got fewer than 3 of the 5 check questions right were counted as failing.
+- **Who I compared.** I focused on the 378 people who answered all five check questions: 39 who failed and 339 who passed. (Sixteen more people stopped the survey early. They "failed" mostly because they left, so I counted them but didn't analyse them.)
+- **A computer-generated comparison group.** I simulated 10,000 "random responders": imaginary people who pick an answer at random for every question. This shows what truly random answers look like.
+- **Measuring "how random" each person looks.** I used standard tools from survey research [@meade2012careless; @curran2016careless] that score how unusual and how internally consistent a person's answers are. Then I asked whether the people who failed sat closer to the people who passed or to the random responders.
+- **Fairness checks.** I wrote down my analysis plan and decision rules before looking at the failers' answers, and I report uncertainty ranges for every key number. Extra analyses I added after seeing the results are labelled as such.
+
+## What I found
+
+### 1. Older adults failed the check more often
+
+Among people who answered every check question, **16% of older adults failed, compared with 6% of younger adults**.
+
+![](figures/fig_failure_rates.png){fig-alt="Bar chart. Younger adults: 6% failed the attention check (12 of 209). Older adults: 16% failed (27 of 169). Error bars show 95% confidence intervals, roughly 3 to 10 percent for younger and 11 to 22 percent for older adults."}
+
+This difference is **exploratory**. I noticed it before I designed the study, and it is what made me ask the other questions, so it should be confirmed in new data before anyone relies on it.
+
+### 2. On the check itself, failers looked like they were guessing...
+
+The check is not as strict as it sounds: someone clicking at random would still pass it about **1 time in 10**. Among the 39 people who failed, the pattern of how many check questions they got right (0, 1 or 2) matched what pure guessing would produce.
+
+### 3. ...but on the personality questions, they looked like everyone else
+
+This is the main finding. On the 48 personality questions, the people who failed were almost indistinguishable from the people who passed, and very far from the random responders.
+
+![](../technical-details/aps-analysis/output/figure_indices.png){fig-alt="Two-panel box plot. Panel A, an outlier score: random responders sit around 200, while passers and failers both sit in the 50s, well below the cut-off for random-looking answers. Panel B, a consistency score: random responders center near 0; passers and failers both center near 0.6."}
+
+*How to read this figure: each box shows where most people in a group fall. In panel A, the people who failed (orange) sit right next to the people who passed (blue), and far from the random responders (grey). Panel B uses a second measure that turned out to be less useful in this sample, because many people who passed also scored in the "random" range.*
+
+On a scale where 0 means "answers like a random responder" and 1 means "answers like someone who passed", the failers scored **0.96**. Only **1 of the 39** failers had answers that looked random.
+
+### 4. Keeping them in the data barely changes the results
+
+Younger adults in this sample report more personality problems than older adults, which matches the published research [@facon2026thresholds]. I checked how much that age difference changed when the failers were kept in. The answer was **almost not at all**. As a comparison, I swapped the real failers for the same number of simulated random responders. Those *would* have shrunk the age differences noticeably.
+
+![](figures/fig_age_gap.png){fig-alt="Dot plot for seven questionnaire scales. Orange dots show the change in the younger-older gap when the real failers are kept: all between about -0.02 and +0.07 standard deviations, close to zero. Grey dots and bars show the change if 39 random responders were kept instead: between about +0.09 and +0.37, well to the right on six of the seven scales."}
+
+On every scale, keeping the real failers moved the age difference by 0.07 standard deviations or less. Keeping random responders instead would have moved it by 0.09 to 0.37. (This comparison was added after the main results, so it is reported as an added analysis.)
+
+## What this means
+
+The people screened out by this attention check do not appear to be random clickers. They missed the check questions, but they seem to have answered the personality questions in the same way as everyone else.
+
+Why would someone fail the check but answer the rest normally? I can't tell from this data, but there are a few possible explanations. Some people may read the check questions as ordinary statements about themselves and answer honestly. For example, four of the failers answered "not at all true" to every check question. The wording may also be confusing in some formats or for some age groups. These are ideas to test, not conclusions.
+
+The age difference matters too. If older adults are screened out more often, and the people screened out are mostly real responders, then routine cleaning could remove valid older participants from research. It's an exploratory result, but it is worth checking in other studies.
+
+## What I recommend
+
+For researchers and clinicians who build or use these questionnaires:
+
+1. **Don't treat a failed attention check as proof of random answering.** Before deleting someone, look at how they answered the rest of the survey. The tools used here are free and quick to run.
+2. **Report who was excluded, broken down by group** (for example by age), not just the total number removed.
+3. **Run the main analyses both with and without the excluded people.** If the conclusions don't change, say so. If they do, that is important to know.
+4. **Share the full data, including excluded respondents, when ethics and consent allow.** This project was only possible because the original authors did exactly that.
+5. **Study the attention checks themselves.** Find out why some people, possibly more often older adults, fail checks while answering everything else normally.
+
+## What this study can't tell us
+
+- **The tools detect random clicking, not every kind of carelessness.** These results show the failers weren't answering at random. They don't prove that every failer read every question carefully.
+- **The groups are small.** Only 39 people failed, and just 12 of them were younger adults, so the age comparisons are rough.
+- **Not a fully independent test.** Most of the people who passed are probably also part of the published norms, so this is a second look at the same people, not a new sample.
+- **One study, one attention check, one country.** The results need to be repeated with other surveys and populations.
+
+## Conclusion
+
+Attention checks are meant to remove noise, and they are a sensible tool. But in this study, the people they removed were giving answers that looked real. Keeping them would not have changed the picture, and they were more often older adults. Before deleting respondents, it's worth taking a second look at who is being screened out and why.
+
+*Want the details? The [home page](../index.qmd) summarizes the research questions and background, and the technical pages show every step: [data collection](../technical-details/data-collection/main.ipynb), [cleaning](../technical-details/data-cleaning/main.ipynb), [exploratory analysis](../technical-details/eda/main.ipynb), [unsupervised](../technical-details/unsupervised-learning/main.ipynb) and [supervised](../technical-details/supervised-learning/main.ipynb) learning.*
+
+## References
+
+::: {#refs}
+:::

@@ -1,58 +1,33 @@
-git pull
-# DEFINE PATH
-dir1=${PWD}
+#!/bin/bash
+# Build the Quarto site and (optionally) deploy it to GU Domains.
+# Usage: ./build.sh     (run from the repository root)
+set -e
+
+# GU Domains (cPanel) account and target folder
+GU_USER="dettucvxly"
+GU_HOST="cekeocha.georgetown.domains"
+GU_DIR="public_html/dsan-5000"
 
 # START FRESH
-rm -rf _site;
+rm -rf _site
 
 # BUILD WEBSITE
 quarto render
 
-# CLEAN UP 
-cd _site; for i in $(find  ./ -name .DS_Store); do rm $i; done; cd "$dir1"
+# CLEAN UP
+find _site -name .DS_Store -delete
 
-# SET CORRECT PERMISSIONS FOR ALL FILES 
-for i in $(find _site -type f); do chmod 644 $i; done
-for i in $(find _site -type d); do chmod 755 $i; done
+# SET CORRECT PERMISSIONS FOR ALL FILES
+find _site -type f -exec chmod 644 {} +
+find _site -type d -exec chmod 755 {} +
 
-# GITHUB SYNC
-printf 'Would you like to push to GITHUB? (y/n)? '
+# PUSH WEBSITE TO GU DOMAINS
+printf 'Deploy to GU Domains (%s/%s)? (y/n) ' "$GU_HOST" "${GU_DIR#public_html/}"
 read answer
-if [ "$answer" != "${answer#[Yy]}" ] ;then 
-
-    git config http.postBuffer 20242880000
-
-    # PULL CLOUD REPO TO LOCAL
-    git pull 
-
-    # SYNC TO LOCAL REPO TO CLOUD 
-    read -p 'ENTER MESSAGE: ' message
-    echo "commit message = "$message; 
-    git add ./; 
-    # MAIN BRANCH
-    git commit -m "$message"; 
-
-    # PUSH NON-MAIN BRANCH
-    #git push  -u origin w05-draft
-
-    # PUSH MAIN BRANCH
-    git push
-
+if [ "$answer" != "${answer#[Yy]}" ]; then
+    ssh "$GU_USER@$GU_HOST" "mkdir -p ~/$GU_DIR"
+    rsync -avz --delete _site/ "$GU_USER@$GU_HOST:~/$GU_DIR/"
+    echo "Deployed: https://$GU_HOST/${GU_DIR#public_html/}/"
 else
-    echo NOT PUSHING TO GTIHUB!
+    echo "NOT DEPLOYING TO GU DOMAINS"
 fi
-
-
-
-
-
-
-
-# PUSH WEBSITE TO GU DOMAINS 
-# printf 'Would you like to push to GU domains? (y/n)? '
-# read answer
-# if [ "$answer" != "${answer#[Yy]}" ] ;then 
-#     rsync -alvr --delete _site/* jfhgeorg@gtown.reclaimhosting.com:/home/jfhgeorg/public_html/dsan-5000/
-# else
-#     echo NOT PUSHING TO GU DOMAINS!
-# fi

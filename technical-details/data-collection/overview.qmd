@@ -1,12 +1,19 @@
 # Overview
 
-In this section, provide a high-level overview for technical staff, summarizing the key tasks and processes carried out here. Include the following elements:
+In this notebook, I collect the raw data for the project from the [Open Science Framework (OSF)](https://osf.io), using its public API instead of downloading files by hand.
 
-- **Goals**: Clearly define the purpose of the tasks or analysis being conducted.
-- **Motivation**: Explain the reasoning behind the work, such as solving a specific problem, improving a system, or optimizing performance.
-- **Objectives**: Outline the specific outcomes you aim to achieve, whether it's implementing a solution, analyzing data, or building a model.
+**Goals.** The goal is to get the two data files I need into `data/raw-data/` in a way that anyone can repeat, and to prove that my local copies are exactly the files the authors posted.
 
-This overview should give technical staff a clear understanding of the context and importance of the work, while guiding them on what to focus on in the details that follow.
+**Motivation.** My research question is about the people who failed the Conscientious Responders Scale (CRS) attention check [@marjanovic2014crs]. Those people are usually deleted before data are shared, so most public datasets can't answer it. The Facon et al. research group posted several datasets on OSF, and I checked each one:
 
+- **Primary file** ([5mnuq](https://osf.io/5mnuq)): the age-neutrality study sample [@facon2025ageneutral], N = 398. This is the only file in the group's OSF projects that **kept the respondents who failed the CRS**, so it is the only one that can answer my question.
+- **Benchmark file** ([hc9ur](https://osf.io/hc9ur)): the normative sample used to build the age- and gender-specific thresholds [@facon2026thresholds], N = 754. It was already filtered on the CRS (everyone has at least 3 of 5 correct), so it has no failers. I use it to check that my scoring code reproduces the authors' scale scores, and to compare my sample with the published norms. Most of my passers are probably also in this file, so it is not an independent replication sample.
+- **Not used**: a clinical sample of older adults ([rmkqv](https://osf.io/rmkqv), N = 102), because it is outside the scope of this project.
 
+**Objectives.** By the end of this notebook I want to have:
 
+- listed the files in both OSF projects through the API;
+- downloaded each file and checked it against the SHA-256 hash OSF recorded at upload;
+- confirmed the basic structure of each file (number of respondents and variables, and which questionnaires are included) without loading any responses.
+
+OSF does not list a license for these files, so I don't redistribute them. The `data/` folder is kept out of the GitHub repository, and anyone who wants to rerun the project downloads the files from OSF with this notebook.

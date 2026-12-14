@@ -35,7 +35,9 @@ website:
 
 format:
   html:
-    theme: cosmo
+    theme: 
+      light: zephyr
+      dark: darkly
     bibliography:   ./assets/references.bib
     csl:  ./assets/apa.csl
     toc: true

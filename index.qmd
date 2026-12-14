@@ -1,67 +1,101 @@
 ---
-title: "Landing page"
+title: "Who Gets Screened Out?"
+subtitle: "Attention-check failers answer personality pathology items like passers, not random responders"
+toc: true
 ---
 
-## What to Include on This Page
+```{=html}
+<style>
+.stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 1.5rem 0 2rem; }
+.stat { border-left: 4px solid #0d6efd; padding: 0.4rem 0 0.4rem 0.9rem; }
+.stat .num { font-size: 2rem; font-weight: 700; line-height: 1.1; }
+.stat .lbl { font-size: 0.9rem; opacity: 0.8; }
+.stat.warm { border-left-color: #e8602c; }
+.stat.grey { border-left-color: #8a8a8a; }
+</style>
+```
 
-This is the landing page for your project. Content from this page can be reused in sections of your final report.
+Most computerized surveys have a few questions that aren't really questions. *"For this item, please choose 'often true'."* Respondents who miss too many of these **attention checks** are usually deleted from the data before anyone looks at their answers. The assumption is that they weren't reading, so their answers are noise.
 
-### Create an "About You" Page  
+This project asks what happens when you look anyway.
 
-- Develop your "About You" page. You can reuse content from previous assignments.
-- You can include the content here or on a separate page.
-   - It’s recommended to create one "About You" page for all DSAN projects, with links to your various class projects.
+::: {.stat-row}
+::: {.stat .warm}
+[57 of 398]{.num}
+[respondents were excluded by the attention check in a published personality study]{.lbl}
+:::
+::: {.stat .grey}
+[1 in 10]{.num}
+[chance that someone clicking at random still *passes* that check (10.4%)]{.lbl}
+:::
+::: {.stat}
+[16.0% vs 5.7%]{.num}
+[failure rate, older vs younger adults (exploratory)]{.lbl}
+:::
+:::
 
-### Create a Landing Page for Your Project  
+## Why this matters
 
-- Summarize your topic, its significance, related work, and the questions you plan to explore.
-- Draft an introduction with at least **5 research questions**. These may evolve as your project progresses, since data science is an iterative process.
-- Include your data science questions on this page.
+Personality pathology questionnaires such as the **LPFS-BF 2.0** and **PID-5-BF+M** are increasingly used to decide who scores in the "clinical" range. Those cut-offs come from **norms**: the scores of a reference sample. Norms are built only from the people left after data cleaning.
 
-### Literature review
+If one group is screened out more often than another, the norms quietly describe a different population than the one being tested. In the dataset used here, older adults failed the attention check more often than younger adults. That difference was noticed before this study was designed, so it is treated as an exploratory observation that motivated the study, not as a tested finding. It raised a simple question: were the excluded respondents actually answering at random, or were they being screened out for something else?
 
-Once you decide on a topic, you should `ALWAYS START WITH A LITERATURE REVIEW`, this is particularly important for academic projects.
+## The data: a second look at excluded respondents
 
-The literature review is the most important part of most projects. 
+Excluded respondents almost never appear in public datasets. Once they fail a check, they are gone. This project uses the public Open Science Framework file from @facon2025ageneutral, which **kept everyone**: 398 Dutch-speaking community adults (223 aged 18-64 and 175 aged 65-91) who completed the LPFS-BF 2.0, the PID-5-BF+M, and the five-item Conscientious Responders Scale (CRS) attention check [@marjanovic2014crs].
 
-It allows you to; 
+The same research group later published age- and gender-specific clinical thresholds from a larger normative sample, with attention-check failers removed [@facon2026thresholds]. This project builds on that work by examining the people who were removed.
 
-* 1. Determine what is already known and what has already been tried, so that you `don't re-invent the wheel`.
-* 2. It makes you more of a subject matter expert, allowing you to `ask the right questions`, `target impactful projects`, and `communicate with other professionals`.
+## What I found
 
-> Doing a project that you think will change the world, only to find at the end that a very similar version of your project was already done in the 1980's, isn't a great use of time.
+The 39 failers who answered every attention-check item scored on the check at **chance level**: their pattern of 0, 1, and 2 correct answers matched what random clicking predicts (exact *p* = .37). On the 48 personality items, however, they looked like everyone else.
 
-In this section, please do a literature review and cite at least **3 academic publications** per group member, and include **internal academic citations**.
+![Failers (orange) sit with passers (blue), far from 10,000 simulated random responders (grey), on Mahalanobis distance (A). Even-odd consistency (B) separates random from real responding poorly in this sample: many passers also fall inside the random range. Boxes show the 25th-75th percentile, whiskers the 5th-95th, and black bars the median.](technical-details/aps-analysis/output/figure_indices.png){fig-alt="Two-panel box plot. Panel A: Mahalanobis distance. Random responders have a median near 200; passers and failers both have medians in the 50s, well below the dashed random-responder cut-off at about 147. Panel B: even-odd consistency. Random responders center near 0; passers and failers center near 0.6, close to the dashed cut-off at 0.56."}
 
-**Optional**: Consider using LLM tools to 10X your literature review, e.g. instead of focusing on 3 papers, aim for 30 or more
+- **Close to passers, far from random.** On a scale where 0 means "like random responders" and 1 means "like passers", failers sat at **0.96** (95% CI 0.91 to 1.04) on Mahalanobis distance. Only 1 of 39 failers had a random-like response pattern.
+- **Keeping them barely changes the results.** Retaining the failers changed the age-group differences on each scale by 0.07 standard deviations or less. Replacing them with 39 simulated random responders would have shifted those differences by 0.09 to 0.37 (an analysis added after the primary results).
+- **What this does not show.** The indices detect random responding, not every kind of careless responding. These results do not show that failers read carefully. They show that most failers were not answering the personality items at random.
 
-By following these steps, you can 10X the efficiency of your literature review process, gaining more insights while minimizing the time spent on manual reading.
+## Research questions
 
-1. **Expand Your Literature Search**  
-   Aim to gather a larger pool of papers. Use academic databases (Google Scholar, arXiv, etc.) to find relevant studies and ensure a broad scope.
+1. **Who fails?** *(exploratory)* Do attention-check failure rates differ between older and younger adults?
+2. **How do failers answer?** Are failers' LPFS-BF 2.0 and PID-5-BF+M responses closer to those of passers or to simulated random responders?
+3. **Does exclusion matter?** How much do scale reliability and age-group differences change when failers are kept in the sample?
+4. **How strict is the check?** What is the chance that a random responder passes the "3 of 5 correct" rule, and do failers' attention-check scores differ from chance?
+5. **Can failure be predicted?** Can machine-learning models identify attention-check failers from their response patterns alone, without seeing the attention-check items?
+6. **Is there hidden structure?** Do dimensionality reduction and clustering of the personality items separate failers from passers, or older from younger adults?
+7. **Can scores be predicted and classified?** How well can LPFS-BF 2.0 total scores, and normal / mild / clinical categories, be predicted from respondents' other questionnaire answers?
 
-2. **Skim the Abstracts**  
-   Read the abstracts of each paper to quickly understand their focus and identify those most relevant to your topic. Prioritize these papers for deeper analysis.
+Questions 1 to 4 form the core study. Questions 5 to 7 are explored on the [supervised](technical-details/supervised-learning/main.ipynb) and [unsupervised](technical-details/unsupervised-learning/main.ipynb) learning pages.
 
-3. **Use LLM Tools for Summarization**  
-   Upload the selected papers to an LLM tool capable of text summarization. Have it condense the main points of each paper into a concise, manageable summary (e.g., condense hundreds of pages into a 10-page summary). Carefully review this summary to absorb the key insights.
+## Literature review
 
-4. **Leverage Interactive LLM Tools**  
-   Use tools like NotebookLM or other AI-based text digesters to ask specific, targeted questions about the papers:
-   - Example questions:
-     - "In the papers uploaded, did any of them explore XYZ?"
-     - "Which paper is most closely related to the following project idea: [explain idea]?"
-   These tools will help you quickly extract relevant information without re-reading entire papers.
+**Careless responding.** Survey researchers have long known that some respondents answer without reading. @meade2012careless compared ways to identify careless responses in survey data. Their methods included instructed-response items, consistency indices built from pairs of related items, and multivariate outlier statistics such as Mahalanobis distance. They argued that different indices catch different kinds of carelessness. @curran2016careless reviewed these methods and grouped them into a toolkit: long strings of identical answers ("longstring"), even-odd consistency, psychometric synonyms and antonyms, and outlier statistics. He recommended screening with several indices rather than relying on any single one. This project uses that toolkit to examine respondents who have already been flagged, rather than to flag new ones.
 
+**The attention check.** The Conscientious Responders Scale [@marjanovic2014crs] embeds five instructed items, such as "choose option X for this item", in a questionnaire. Its cut-off follows from probability: a respondent answering at random is unlikely to get three or more right. That logic treats failing as evidence of random responding, which is exactly the assumption this project tests.
 
-## Additional Ideas for things to include 
+**The measures.** The LPFS-BF 2.0 [@weekers2019lpfsbf] is a 12-item measure of personality functioning, covering self and interpersonal functioning. It corresponds to Criterion A of the DSM-5 Alternative Model for Personality Disorders. The PID-5-BF+M [@bach2020pid5bfm] is a 36-item measure of maladaptive traits, covering six domains that together span the DSM-5 and ICD-11 trait models.
 
-- **Audience**: This research is highly recommened for review by Psychologist and psychological asssessment administrators. 
-- **Headline**: A captivating title introducing the data science theme (e.g., "Unlocking Insights Through Data Stories").
-- **Introduction**: A brief, engaging overview of what the website offers (e.g., data-driven stories, insights, or case studies).
-- **Questions You Are Addressing**: What do you hope to learn?
-- **Motivation**: Explain why this topic matters, highlighting the importance of data in solving real-world problems.
-- **Key Topics**: List the main focus areas (e.g., machine learning, data visualization, predictive modeling).
-- **Use Cases/Examples**: A brief teaser of compelling stories or case studies you’ve worked on.
-- **Call to Action**: Invite visitors to explore the content, follow along, or contact you for more information.
-- **Visual/Infographic**: Add a simple graphic or visual element to make the page more dynamic.
+**Age and personality assessment.** @facon2025ageneutral showed that both measures function similarly in older and younger adults at the item level, which supports comparing age groups. @facon2026thresholds then derived age- and gender-specific thresholds for clinically elevated scores. In both studies, the CRS served as an exclusion filter. This project asks what that filter removed, and whether it removed older and younger adults for the same reasons.
+
+## Who this is for
+
+This work is aimed at **psychologists, clinicians who administer personality assessments, and survey researchers** who decide which respondents to exclude. It is especially relevant to anyone working with older adults or building normative samples of assessment data comparison.
+
+## Explore the project
+
+| Page | What's there |
+|---|---|
+| [Report](report/report.qmd) | The story and findings, written for a non-technical audience |
+| [Data collection](technical-details/data-collection/main.ipynb) | Retrieving the data through the OSF API |
+| [Data cleaning](technical-details/data-cleaning/main.ipynb) | Translation, recoding, range checks, and attention-check scoring |
+| [Exploratory analysis](technical-details/eda/main.ipynb) | The sample, missing data, and score distributions by age and attention-check status |
+| [Unsupervised learning](technical-details/unsupervised-learning/main.ipynb) | PCA, t-SNE, and clustering of response patterns |
+| [Supervised learning](technical-details/supervised-learning/main.ipynb) | Predicting scores, clinical categories, and attention-check failure |
+
+This project is also an individual research study, submitted as a poster proposal to the APS 2027 Annual Convention. [More about me →](about.qmd)
+
+## References
+
+::: {#refs}
+:::
