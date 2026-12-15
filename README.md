@@ -113,7 +113,7 @@ The site is written to `_site/`. Notebooks render from the saved outputs. `./bui
 │   ├── unsupervised-learning/
 │   ├── supervised-learning/
 │   ├── aps-analysis/          APS poster scripts, plan, results
-│   ├── progress-log.qmd
+│   ├── progress-log.qmd       not rendered on the site
 │   └── llm-usage-log.qmd
 ├── src/exclusions/            project package
 │   ├── io.py                  load raw/processed data, save CSVs
