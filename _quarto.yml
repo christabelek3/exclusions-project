@@ -36,7 +36,7 @@ website:
 format:
   html:
     theme: 
-      light: zephyr
+      light: flatly
       dark: darkly
     bibliography:   ./assets/references.bib
     csl:  ./assets/apa.csl

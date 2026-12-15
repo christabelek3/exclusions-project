@@ -30,12 +30,11 @@ Christabel’s path to data science began at the University of Minnesota. There,
 
 Christabel is an avid problem-solver and highly competent individual contributor. She is deeply driven by continuous learning and the notion that <i> "You can't learn to swim by watching the water" </i>. In previous roles she has honed a keen eye for detail and enjoys applying that to her work and day-to-day life.
 
-<!-- TODO (Christabel): Education (degrees, certifications) -->
-
-<!-- TODO (Christabel): Achievements and recognition (e.g., APS 2027 poster, publications) -->
 
 ## Outside of work
 
 Christabel grew up in Lagos, Nigeria. Outside of work, she enjoys reading and discussing african literature, watching Marvel shows and movies and working out. She is currently preparing for a Hyrox race in early 2027.
 
-<!-- TODO (Christabel): Contact links (LinkedIn, GitHub) -->
+## Contact
+
+Email: [oce9@georgetown.edu](mailto:oce9@georgetown.edu)

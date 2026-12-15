@@ -7,15 +7,14 @@ Both data files were collected through the OSF API and verified against the SHA-
 | `PhD_MF_Age-neutrality_Archived.sav` | Primary (keeps CRS failers) | 398 | 64 |
 | `OSF_LPFSBF20_PID5BF+M_Community.sav` | Benchmark (CRS-filtered norms) | 754 | 93 |
 
-The notebook can be run from scratch on a new machine. It downloads and verifies both files the first time, and on later runs it re-checks the local copies without downloading them again.
+The notebook can be run from scratch on a new machine. It downloads and verifies both files the first time, and then on later runs it re-checks the local copies without downloading them again.
 
 ## Challenges
 
 - **Finding a file that keeps the excluded respondents.** This was the biggest constraint on the whole project. Most shared datasets, including the benchmark file, are posted after attention-check failers are removed. Only the primary file kept them, so the project depends on this single dataset of 398 people, with only 57 CRS failers.
-- **Unreliable file server.** OSF's file server sometimes returned temporary errors. I added automatic retries with a growing wait between attempts, so one failed request doesn't stop the notebook.
-- **Keeping the raw data safe.** I wanted the code to never silently change the raw data. The hash check and the temporary `.part` download mean a bad or partial download can't replace a good file.
+- **Unreliable file server.** OSF's file server sometimes returned temporary errors. I added automatic retries with a growing wait between attempts the notebook ran continuously despite the errors.
+- **Keeping the raw data safe.** I wanted the code to directly change the raw data. The hash check and the temporary `.part` download allow that a bad or partial download would not replace a good file.
 - **Limited documentation.** The files have Dutch variable names and value labels and no codebook. The age group variable (`LT_Categorie`) is not labelled with which code means older or younger. The files only include age groups, not continuous age. There is also a metadata error: one LPFS value label ("Vaak waar") is stored as 18, even though the actual answers are 1–4. These issues are handled on the [data cleaning page](../data-cleaning/main.ipynb).
-- **No license.** OSF does not list a license for these files, so I don't redistribute them. The repository holds the code, and the data stay on OSF.
 
 ## Benchmarks
 
@@ -25,10 +24,9 @@ The notebook can be run from scratch on a new machine. It downloads and verifies
 
 ## Conclusion and future steps
 
-This step produces a reproducible, verified copy of the two files that the rest of the project depends on. Anyone with internet access can rerun it and get the exact same files, without needing an OSF account.
+This step produces a reproducible, verified copy of the two files which are then used for the rest of the project. Anyone with internet access can rerun it and get the exact same files, without needing an OSF account.
 
 Possible improvements:
 
-- **Record the OSF file version and download date** with each file, so a later update on OSF would be easy to spot.
-- **Pin the expected hashes in the code.** Right now the notebook trusts whatever hash OSF currently reports. Storing the hashes from my first download would also catch a file being replaced on OSF.
+- **Record the OSF file version and download date**, so future runs can check whether the file has changed since the last download.
 - **Look for more data that keeps excluded respondents.** The clearest next step for the research question is a second, independent dataset that keeps attention-check failers, ideally with continuous age and the order in which items were shown. That would show whether these findings hold beyond one sample.

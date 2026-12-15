@@ -28,7 +28,7 @@ I asked three main questions:
 
 ## How I did it
 
-- **The data.** 398 Dutch-speaking adults from the community: 223 younger adults (18–64) and 175 older adults (65–91). Everyone completed two personality questionnaires with 48 questions in total, plus a five-question attention check called the Conscientious Responders Scale [@marjanovic2014crs]. People who got fewer than 3 of the 5 check questions right were counted as failing.
+- **The data.** 398 Dutch-speaking adults from the community: 223 younger adults (18–64) and 175 older adults (65–91). Everyone completed two personality questionnaires with 48 questions in total, plus a five-question attention check called the Conscientious Responders Scale [@marjanovic2014crs]. People who got fewer than 3 of the 5 check questions right were counted as failing, the same rule the original study used [@facon2025ageneutral].
 - **Who I compared.** I focused on the 378 people who answered all five check questions: 39 who failed and 339 who passed. (Sixteen more people stopped the survey early. They "failed" mostly because they left, so I counted them but didn't analyse them.)
 - **A computer-generated comparison group.** I simulated 10,000 "random responders": imaginary people who pick an answer at random for every question. This shows what truly random answers look like.
 - **Measuring "how random" each person looks.** I used standard tools from survey research [@meade2012careless; @curran2016careless] that score how unusual and how internally consistent a person's answers are. Then I asked whether the people who failed sat closer to the people who passed or to the random responders.
@@ -42,7 +42,7 @@ Among people who answered every check question, **16% of older adults failed, co
 
 ![](figures/fig_failure_rates.png){fig-alt="Bar chart. Younger adults: 6% failed the attention check (12 of 209). Older adults: 16% failed (27 of 169). Error bars show 95% confidence intervals, roughly 3 to 10 percent for younger and 11 to 22 percent for older adults."}
 
-This difference is **exploratory**. I noticed it before I designed the study, and it is what made me ask the other questions, so it should be confirmed in new data before anyone relies on it.
+This difference is **exploratory**. I noticed it before I designed the study, and it is what made me ask the other questions, so it should be confirmed in new data before taking it as fact.
 
 ### 2. On the check itself, failers looked like they were guessing...
 
@@ -86,8 +86,8 @@ For researchers and clinicians who build or use these questionnaires:
 
 ## What this study can't tell us
 
-- **The tools detect random clicking, not every kind of carelessness.** These results show the failers weren't answering at random. They don't prove that every failer read every question carefully.
-- **The groups are small.** Only 39 people failed, and just 12 of them were younger adults, so the age comparisons are rough.
+- **The tools detect random clicking butnot every kind of carelessness.** These results show the failers weren't answering at random. They don't prove that every failer read every question carefully.
+- **The groups are small.** Only 39 people failed, and just 12 of them were younger adults, so the age comparisons are pretty rough.
 - **Not a fully independent test.** Most of the people who passed are probably also part of the published norms, so this is a second look at the same people, not a new sample.
 - **One study, one attention check, one country.** The results need to be repeated with other surveys and populations.
 

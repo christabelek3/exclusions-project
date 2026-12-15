@@ -2,29 +2,20 @@
 title: "LLM usage log"
 ---
 
-This page can serve as a "catch-all" for LLM use cases that don’t involve content creation, such as reformatting your own ideas, commenting code that you wrote, or proofreading text, PDF summarization.
-
-LLM tools were used in the following way for the tasks below
+Claude Sonnet 5.5 was used in the following way for the tasks below:
 
 ## Brainstorming
 
-* To create the initial idea, LLM tools were used to brainstorm ideas and provide feedback and refine the project plan.
+* Brainstormed research directions after reading Facon et al. (2026); the careless-responding framing wwhaich was loaded in by me.
+* Used the LLM to conceptualize a tentative project structure given I wanted to use both python scripts and notebooks, and implement the scripts within the notebooks. The LLM suggested a structure that was later implemented in the repository.
 
 ## Writing: 
 
-* Reformating text from bulleted lists into proses 
-* Proofreading
+* Proofreading text for clarity and conciseness
+* Technical report creation from outputs for my own use in writing the abstract for my APS poster submission.
 * Text summarization for literature review 
 
 ## Code: 
 
-* Code commenting and explanatory documentation 
+* Code debugging and figure suggestions for plotting
 
-
-## Detailed log
-
-**2026-10-25 — Claude Code (Claude Opus 5.5, Anthropic)**
-
-* Brainstormed research directions after reading Facon et al. (2026); the careless-responding framing was chosen by the author.
-* Code: drafted the OSF API download-and-verify cells in `technical-details/data-collection/main.ipynb`; reviewed and edited by the author (cited on that page as @claude_code_gen).
-* Repository setup: `.gitignore`, `requirements.txt`.

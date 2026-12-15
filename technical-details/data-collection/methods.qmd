@@ -2,7 +2,7 @@
 
 **The OSF API.** OSF has a public REST API (version 2) that returns information about projects and files as JSON [@cos_osf_apiv2]. Each OSF project is a "node" with an ID (for example `5mnuq`). Its files are listed at `https://api.osf.io/v2/nodes/<node_id>/files/osfstorage/`. These files are public, so no login or API token is needed.
 
-**Making requests.** I use the `requests` library with a single session for all calls. OSF's file server sometimes returns temporary errors, so the session retries a failed request up to 5 times, waiting a little longer each time (an exponential backoff). It only retries "rate limited" (429) and server errors (500, 502, 503, 504), not errors that would fail again, such as a wrong address. Every request also has a timeout, so the notebook can't hang forever.
+**Making requests.** I use the `requests` library. OSF's file server sometimes returns temporary errors, so the session retries a failed request up to 5 times, waiting a little longer each time (an exponential backoff). It only retries "rate limited" (429) and server errors (500, 502, 503, 504), but not errors that would fail again, such as a wrong address. Every request also has a timeout, so the notebook can't hang forever.
 
 **Listing files.** For each node, `list_osf_files()` calls the `osfstorage` endpoint, keeps only the entries that are files (not folders) and records:
 
